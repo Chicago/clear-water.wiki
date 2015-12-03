@@ -13,11 +13,11 @@ Cleaned-up issues in the Issue Tracker.
 Discovered that data files differ by year:
 
 * 2002, 2003, and 2004 data files _only_ contain the measurements from a single reading.
-* The 2005, 2006, and 2007 files contain additional fields:
+* The 2005 file contain additional fields:
   * A "Laboratory ID"
   * A "Units" field
   * A sample collection time
-* Beginning in 2008 and onward, additional fields were added:
+* Beginning in 2006 and onward, additional fields were added:
   * Two readings were added
   * An "Escherichia coli" field was added, which is the geometric mean of the two readings fields
 
