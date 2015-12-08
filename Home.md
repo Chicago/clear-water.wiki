@@ -29,9 +29,5 @@ csvstack 2013\ *.csv > 2013.csv
 csvstack 2014\ *.csv > 2014.csv
 csvstack 2015\ *.csv > 2015.csv
 ```
-Then, combine the annual files into a single file:
-```bash
-csvstack 2006.csv 2007.csv 2008.csv 2009.csv 2010.csv 2011.csv 2012.csv 2013.csv 2014.csv 2015.csv > beach_lab_readings.csv
-```
 
 
