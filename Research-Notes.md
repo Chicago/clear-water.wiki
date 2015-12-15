@@ -16,6 +16,7 @@ These are notes taken from Chicago Park District.
     * Samples are taken at least 5 days a week
         * If there is a high sample late in the week, Parks will resample on the weekends (e.g., Friday tests will come back on Saturday, if high, they’ll visit on Saturdays)
     * Two samples are taken 50 feet from each other for each beach.
+    * Per [#20](https://github.com/Chicago/e-coli-beach-predictions/issues/20), there is sometimes large disagreements between the two readings. The geometric mean is still used and it can take as much as 20 readings to get a stable estimate for any given location (per EPA).
 
 ## Current statistical model projections
 
@@ -23,6 +24,7 @@ These are notes taken from Chicago Park District.
 * They looked at day-of-summer as part of the model
 * Sometimes there are localized issues (e.g., Rainbow Beach had a stormwater problem)
 * Have only used own-data, haven’t used other data sources
+
 
 ## New DNA Testing Methods
 
