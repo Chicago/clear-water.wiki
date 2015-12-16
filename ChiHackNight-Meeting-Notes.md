@@ -61,11 +61,12 @@ It appears that @IrvicRodriguez may have code to normalize the name of beaches (
 
 After looking at some data quality issues (see [#26](https://github.com/Chicago/e-coli-beach-predictions/issues/26)), we decided to remove data from 2006-07-06, 2006-07-08, and 2006-07-09. Those days had a few issues: the header column was duplicated and it did not contain two readings.
 
-@tomschenkjr is reorganizing the code. The objective is below:
-  * Functions which clean data--for instance, `split_sheets.R`--will be placed within the lower levels of the repository. 
-  * Functions which clean data should be functions, for instance, `clean(...)`.
+@tomschenkjr is reorganizing the code. "New" code won't be written, but will reorganize the code already contributed to the project. Current progress on this task is placed in the `dev` branch. The objective of the reorganization is:
+  * Functions which clean data--for instance, `split_sheets.R`--will be placed within the lower directories of the repository. 
+  * Steps which clean data should be functions, for instance, `clean(x, ...)`.
   * The `analysis.R` code will call the data cleaning functions. This will allow the code to be replicated in a single file instead of requiring multiple files.
-Although `analysis.R` is an R-file, this project will still accept code from other languages. Will leverage shell commands or R-interpreters to call those files.
+
+Although `analysis.R` is an R-file, this project will still accept code from other languages. Will leverage shell commands or R-interpreters to call those files. 
 
 :+1: Major accomplishment: Completed task [#26](https://github.com/Chicago/e-coli-beach-predictions/issues/26)--see above.
 
