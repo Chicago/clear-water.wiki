@@ -52,3 +52,27 @@ The data has several more points of inconsistency:
   * [Ask Parks on how a geometric mean can be provided when no readings are displayed](https://github.com/Chicago/e-coli-beach-predictions/issues/21).
   * [Normalize the name of beaches](https://github.com/Chicago/e-coli-beach-predictions/issues/22).
   * [Remove significant outlier](https://github.com/Chicago/e-coli-beach-predictions/issues/24).
+
+## December 15, 2015
+
+We've begun to focus more on the R code as it seems to now handle the data errors more than the original Python script.
+
+It appears that @IrvicRodriguez may have code to normalize the name of beaches (issue [#22](https://github.com/Chicago/e-coli-beach-predictions/22)) was completed in Python. Awaiting the Python pull request--the code will be kept in Python.
+
+After looking at some data quality issues (see [#26](https://github.com/Chicago/e-coli-beach-predictions/issues/26)), we decided to remove data from 2006-07-06, 2006-07-08, and 2006-07-09. Those days had a few issues: the header column was duplicated and it did not contain two readings.
+
+@tomschenkjr is reorganizing the code. The objective is below:
+  * Functions which clean data--for instance, `split_sheets.R`--will be placed within the lower levels of the repository. 
+  * Functions which clean data should be functions, for instance, `clean(...)`.
+  * The `analysis.R` code will call the data cleaning functions. This will allow the code to be replicated in a single file instead of requiring multiple files.
+Although `analysis.R` is an R-file, this project will still accept code from other languages. Will leverage shell commands or R-interpreters to call those files.
+
+:+1: Major accomplishment: Completed task [#26](https://github.com/Chicago/e-coli-beach-predictions/issues/26)--see above.
+
+:heavy_check_mark: Next steps:
+  * @tomschenkjr will inquire from Park District if (a) historical forecasts of beach advisories is available and (b) inquire if there are swim advisories that aren't due to forecasted elevated _e. coli_ levels.
+  * @mesweeney4 will work on [#23](https://github.com/Chicago/e-coli-beach-predictions/issues/23) and merge DrekBeach data into the data set (will only be 2015 values)
+  * Need to normalize the name of the beaches [#22](https://github.com/Chicago/e-coli-beach-predictions/issues/22)
+  * @tomschenkjr is reorganizing code (per above) [#27](https://github.com/Chicago/e-coli-beach-predictions/issues/27)
+
+_Next meeting will be held January 5, 2016._
