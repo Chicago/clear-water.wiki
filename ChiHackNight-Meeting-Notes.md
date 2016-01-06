@@ -82,10 +82,16 @@ _Next meeting will be held January 5, 2016._
 
 Went over some new (very minor) issues with the data — most require no new action because current code already handles them. For a few of these issues, for example days that have 3 or 4 readings, we’ll need to decide how to handle them. Matt has these documented and we can discuss next week. 
 
-While examining the DrekBeach data we realized there must be swim advisories for reasons beyond water quality — and in fact, the Park District says “Swim advisories are issued for potentially hazardous weather or water quality conditions” (http://www.chicagoparkdistrict.com/faq/#262). This closes issue #10. Shall we discard the SwimStatus variable, then? 
+While examining the DrekBeach data we realized there must be swim advisories for reasons beyond water quality — and in fact, the Park District says “Swim advisories are issued for potentially hazardous weather or water quality conditions” (http://www.chicagoparkdistrict.com/faq/#262). This closes issue [#10]((https://github.com/Chicago/e-coli-beach-predictions/issues/10). Shall we discard the SwimStatus variable, then? 
 
-DrekBeach data has been integrated. However, I’m going to normalize the names of beaches (#22) and this will affect the code created for #23. I’ll send a pull request which will close both issues before next Tuesday. Also, there are 61 instances where the DrekBeach geo.mean is off by more than one compared to the corresponding beach_readings geo.mean…
+DrekBeach data has been integrated. However, I’m going to normalize the names of beaches [#22](https://github.com/Chicago/e-coli-beach-predictions/issues/22) and this will affect the code created for [#23](https://github.com/Chicago/e-coli-beach-predictions/issues/23). @mesweeney4 will send a pull request which will close both issues before next Tuesday. Also, there are 61 instances where the DrekBeach geo.mean is off by more than one compared to the corresponding beach_readings geo.mean…
 
-The significant outlier has been removed — will be included in my pull request, which will close #24. 
+The significant outlier has been removed — will be included in @mesweeney4 pull request, which will close [#24](https://github.com/Chicago/e-coli-beach-predictions/issues/23). 
 
-The NU students will begin working on issue #1 (potential variables).
+The NU students will begin working on issue [#1](https://github.com/Chicago/e-coli-beach-predictions/issues/1) (potential variables).
+
+:+1: Major accomplishment: Partial integration of DrekBeach data
+
+:heavy_check_mark: Next steps:
+  * The NU students will begin working on issue [#1](https://github.com/Chicago/e-coli-beach-predictions/issues/1) (potential variables).
+  * @mesweeney4 will work on [#24](https://github.com/Chicago/e-coli-beach-predictions/issues/24)
