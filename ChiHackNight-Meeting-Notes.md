@@ -95,3 +95,28 @@ The NU students will begin working on issue [#1](https://github.com/Chicago/e-co
 :heavy_check_mark: Next steps:
   * The NU students will begin working on issue [#1](https://github.com/Chicago/e-coli-beach-predictions/issues/1) (potential variables).
   * @mesweeney4 will work on [#24](https://github.com/Chicago/e-coli-beach-predictions/issues/24)
+
+## January 12, 2016
+
+Merged [pull request #30](https://github.com/Chicago/e-coli-beach-predictions/pull/30), which closed [#23](https://github.com/Chicago/e-coli-beach-predictions/issues/23) by merging DrekBeach data into the historical lab results
+
+The team began to look at some rudimentary analysis for 2015. First, calculating the confusion matrix to see where and the type of errors being encountered:
+
+Confusion matrix:
+
+                              | Actual Elevated Levels (positive) | Actual Non-elevated levels (negative)
+----------------------------- | --------------------------------- | --------------------------------------
+Predicted Elevated Levels     | 6.5% (true positive)              | 8% (false positive)
+Predicted Non-elevated Levels | 14.2% (false negative)            | 99% (true negative)
+
+Then, the team begun to look at residuals (predicted value - actual value). The results indicate that the predictions consistently underestimate actual values (negative residuals). Below is a summary for 2015:
+
+Minimum  | 1st Quartile | Median |  Mean  | 3rd Quartile | Maximum
+-------- | ------------ | ------ | ------ | ------------ | ------- 
+-2388.00 |  -50.00       | 2.65   | -70.69 |   19.70      | 396.40 
+
+:+1: Major accomplishment: Calculated baseline performance data and analyzed residuals
+
+:heavy_check_mark: Next steps:
+  * Everyone should start thinking of analytical models.
+  * Review the [existing analytical models](https://github.com/Chicago/e-coli-beach-predictions/tree/master/data/ChicagoParkDistrict) for ideas
