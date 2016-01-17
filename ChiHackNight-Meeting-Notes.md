@@ -104,10 +104,10 @@ The team began to look at some rudimentary analysis for 2015. First, calculating
 
 Confusion matrix:
 
-                              | Actual Elevated Levels (positive) | Actual Non-elevated levels (negative)
------------------------------ | --------------------------------- | --------------------------------------
-Predicted Elevated Levels     | 6.5% (true positive)              | 8% (false positive)
-Predicted Non-elevated Levels | 14.2% (false negative)            | 99% (true negative)
+                              | Actual Elevated Levels (positive)              | Actual Non-elevated levels (negative)
+----------------------------- | ---------------------------------------------- | --------------------------------------
+Predicted Elevated Levels     | 13/200 = 6.5% (true positive)                  | 16/200 = 8% (false positive)
+Predicted Non-elevated Levels | 187/1,318 = 14.2% (false negative)            | 1,302/1,318 = 99% (true negative)
 
 Then, the team begun to look at residuals (predicted value - actual value). The results indicate that the predictions consistently underestimate actual values (negative residuals). Below is a summary for 2015:
 
