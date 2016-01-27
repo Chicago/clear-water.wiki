@@ -132,6 +132,6 @@ Minimum  | 1st Quartile | Median |  Mean  | 3rd Quartile | Maximum
   * Identified further lines of inquiry
 
 :heavy_check_mark: Next steps
-  * Look at 
+  * Look at the relationship between "disagreement", Reading.1, Reading.2, and elevated levels
   * Have the "data mining" team continue to look at potential variables.
-  * Continuing to work on PR #35 and eliminate large CSV files that have already been committed to the request. Need to reset HEAD to an earlier commit, but retain the `analysis.R` changes.
+  * Continuing to work on PR #35 and eliminate large CSV files that have already been committed to the request. Need to review pull request.
