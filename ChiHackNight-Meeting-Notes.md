@@ -120,3 +120,18 @@ Minimum  | 1st Quartile | Median |  Mean  | 3rd Quartile | Maximum
 :heavy_check_mark: Next steps:
   * Everyone should start thinking of analytical models.
   * Review the [existing analytical models](https://github.com/Chicago/e-coli-beach-predictions/tree/master/data/ChicagoParkDistrict) for ideas
+
+## January 26, 2016
+
+  * Need to eliminate rows that does not have weather sensor data
+  * Beach readings tend to be correlated across beaches, showing a general rise and fall. However, some beaches seem to portend the movement of other beaches.
+  * In an analysis #37 shows there is a relationship between disagreements (defined as 2 std. dev above the typical std. dev between Reading.1 and Reading.2) and elevated levels of E. coli.
+
+:+1: Major accomplishments:
+  * Merged Kevin's pull request that incorporated a Python codebase
+  * Identified further lines of inquiry
+
+:heavy_check_mark: Next steps
+  * Look at 
+  * Have the "data mining" team continue to look at potential variables.
+  * Continuing to work on PR #35 and eliminate large CSV files that have already been committed to the request. Need to reset HEAD to an earlier commit, but retain the `analysis.R` changes.
