@@ -1,100 +1,19 @@
 This document contains brief notes on the progress of this project. Helps communicate completed tasks, dependencies, and new items that were discussed during ChiHackNight meetings.
 
-## November 17, 2015
+## January 26, 2016
 
-Introduced new participants to the repo and data set.
+  * Need to eliminate rows that does not have weather sensor data
+  * Beach readings tend to be correlated across beaches, showing a general rise and fall. However, some beaches seem to portend the movement of other beaches.
+  * In an analysis #37 shows there is a relationship between disagreements (defined as 2 std. dev above the typical std. dev between Reading.1 and Reading.2) and elevated levels of E. coli.
 
-Cleaned-up issues in the Issue Tracker.
+:+1: Major accomplishments:
+  * Merged Kevin's pull request that incorporated a Python codebase
+  * Identified further lines of inquiry
 
-:+1: Major accomplishment: created a Python and shell script that converts the multiple [Excel workbooks](../tree/master/data/ChicagoParkDistrict/raw/Standard 18 hr Testing/) (and the multiple sheets within them) to CSVs.
-
-## December 1, 2015
-
-Discovered that data files differ by year:
-
-* 2002, 2003, and 2004 data files _only_ contain the measurements from a single reading.
-* The 2005 file contain additional fields:
-  * A "Laboratory ID"
-  * A "Units" field
-  * A sample collection time
-* Beginning in 2006 and onward, additional fields were added:
-  * Two readings were added
-  * An "Escherichia coli" field was added, which is the geometric mean of the two readings fields
-
-Data quality issues: The _E. coli_ measures are maxed-out at 2420 and is often denoted as ">2420" that causes errors on data input.
-
-:+1: Major accomplishment: Determined that data from 2008 and onward should be included in the model--removing earlier data.
-
-:heavy_check_mark: Next steps:
-* [Create a script which cleans-up non-numeric data](../../issues/17)
-* [Create a binary variable for lab results above threshold](../../issues/18)
-
-## December 8, 2015
-
-Discovered that there is a high level of disagreement between reading 1 and reading 2. For instance, an initial reading may be zero ppm, but the second reading may be elevated levels (e.g., over 300 ppm). This [raises a question on how Parks district deals with large differences between the readings](https://github.com/Chicago/e-coli-beach-predictions/issues/20).
-
-Data is _both_ right- and left-sensored. Many readings are left sensored near zero ppm. Meanwhile, the data is also moderately right-sensored at ~2419 ppm. Any analytical model will need to accomplish both.
-
-The Python script is going to be deprecated as it has some issues. The raw data is rather messy, which the Python script is not handling. Will be moving to the ```stack_sheets.R``` script
-
-The data has several more points of inconsistency:
-
-  * Sometimes both readings are blank, but the lab tests show the geometric mean.
-  * Occasionally, neither beach reading is provided, but a geometric mean is also provided.
-  * The maximum values are somewhat inconsistent, ranging between 2419.6 to slightly above 2420.
-  * There is a value that is around 6,000 ppm.
-
-:+1: Major accomplishment: A better understanding of how the data is censored. Namely, there is a substantial left-senor.
-
-:heavy_check_mark: Next steps:
-
-  * [Ask questions on how Parks deals with large differences between Reading 1 and Reading 2](https://github.com/Chicago/e-coli-beach-predictions/issues/21).
-  * [Ask Parks on how a geometric mean can be provided when no readings are displayed](https://github.com/Chicago/e-coli-beach-predictions/issues/21).
-  * [Normalize the name of beaches](https://github.com/Chicago/e-coli-beach-predictions/issues/22).
-  * [Remove significant outlier](https://github.com/Chicago/e-coli-beach-predictions/issues/24).
-
-## December 15, 2015
-
-We've begun to focus more on the R code as it seems to now handle the data errors more than the original Python script.
-
-It appears that @IrvicRodriguez may have code to normalize the name of beaches (issue [#22](https://github.com/Chicago/e-coli-beach-predictions/22)) was completed in Python. Awaiting the Python pull request--the code will be kept in Python.
-
-After looking at some data quality issues (see [#26](https://github.com/Chicago/e-coli-beach-predictions/issues/26)), we decided to remove data from 2006-07-06, 2006-07-08, and 2006-07-09. Those days had a few issues: the header column was duplicated and it did not contain two readings.
-
-@tomschenkjr is reorganizing the code. "New" code won't be written, but will reorganize the code already contributed to the project. Current progress on this task is placed in the `dev` branch. The objective of the reorganization is:
-  * Functions which clean data--for instance, `split_sheets.R`--will be placed within the lower directories of the repository. 
-  * Steps which clean data should be functions, for instance, `clean(x, ...)`.
-  * The `analysis.R` code will call the data cleaning functions. This will allow the code to be replicated in a single file instead of requiring multiple files.
-
-Although `analysis.R` is an R-file, this project will still accept code from other languages. Will leverage shell commands or R-interpreters to call those files. 
-
-:+1: Major accomplishment: Completed task [#26](https://github.com/Chicago/e-coli-beach-predictions/issues/26)--see above.
-
-:heavy_check_mark: Next steps:
-  * @tomschenkjr will inquire from Park District if (a) historical forecasts of beach advisories is available and (b) inquire if there are swim advisories that aren't due to forecasted elevated _e. coli_ levels.
-  * @mesweeney4 will work on [#23](https://github.com/Chicago/e-coli-beach-predictions/issues/23) and merge DrekBeach data into the data set (will only be 2015 values)
-  * Need to normalize the name of the beaches [#22](https://github.com/Chicago/e-coli-beach-predictions/issues/22)
-  * @tomschenkjr is reorganizing code (per above) [#27](https://github.com/Chicago/e-coli-beach-predictions/issues/27)
-
-_Next meeting will be held January 5, 2016._
-
-## January 5, 2016
-
-Went over some new (very minor) issues with the data — most require no new action because current code already handles them. For a few of these issues, for example days that have 3 or 4 readings, we’ll need to decide how to handle them. Matt has these documented and we can discuss next week. 
-
-While examining the DrekBeach data we realized there must be swim advisories for reasons beyond water quality — and in fact, the Park District says “Swim advisories are issued for potentially hazardous weather or water quality conditions” (http://www.chicagoparkdistrict.com/faq/#262). This closes issue [#10]((https://github.com/Chicago/e-coli-beach-predictions/issues/10). Shall we discard the SwimStatus variable, then? 
-
-DrekBeach data has been integrated. However, I’m going to normalize the names of beaches [#22](https://github.com/Chicago/e-coli-beach-predictions/issues/22) and this will affect the code created for [#23](https://github.com/Chicago/e-coli-beach-predictions/issues/23). @mesweeney4 will send a pull request which will close both issues before next Tuesday. Also, there are 61 instances where the DrekBeach geo.mean is off by more than one compared to the corresponding beach_readings geo.mean…
-
-The significant outlier has been removed — will be included in @mesweeney4 pull request, which will close [#24](https://github.com/Chicago/e-coli-beach-predictions/issues/23). 
-
-The NU students will begin working on issue [#1](https://github.com/Chicago/e-coli-beach-predictions/issues/1) (potential variables).
-
-:+1: Major accomplishment: Partial integration of DrekBeach data
-
-:heavy_check_mark: Next steps:
-  * The NU students will begin working on issue [#1](https://github.com/Chicago/e-coli-beach-predictions/issues/1) (potential variables).
-  * @mesweeney4 will work on [#24](https://github.com/Chicago/e-coli-beach-predictions/issues/24)
+:heavy_check_mark: Next steps
+  * Look at the relationship between "disagreement", Reading.1, Reading.2, and elevated levels
+  * Have the "data mining" team continue to look at potential variables.
+  * Continuing to work on PR #35 and eliminate large CSV files that have already been committed to the request. Need to review pull request.
 
 ## January 12, 2016
 
@@ -121,17 +40,109 @@ Minimum  | 1st Quartile | Median |  Mean  | 3rd Quartile | Maximum
   * Everyone should start thinking of analytical models.
   * Review the [existing analytical models](https://github.com/Chicago/e-coli-beach-predictions/tree/master/data/ChicagoParkDistrict) for ideas
 
-## January 26, 2016
+## January 5, 2016
 
-  * Need to eliminate rows that does not have weather sensor data
-  * Beach readings tend to be correlated across beaches, showing a general rise and fall. However, some beaches seem to portend the movement of other beaches.
-  * In an analysis #37 shows there is a relationship between disagreements (defined as 2 std. dev above the typical std. dev between Reading.1 and Reading.2) and elevated levels of E. coli.
+Went over some new (very minor) issues with the data — most require no new action because current code already handles them. For a few of these issues, for example days that have 3 or 4 readings, we’ll need to decide how to handle them. Matt has these documented and we can discuss next week. 
 
-:+1: Major accomplishments:
-  * Merged Kevin's pull request that incorporated a Python codebase
-  * Identified further lines of inquiry
+While examining the DrekBeach data we realized there must be swim advisories for reasons beyond water quality — and in fact, the Park District says “Swim advisories are issued for potentially hazardous weather or water quality conditions” (http://www.chicagoparkdistrict.com/faq/#262). This closes issue [#10]((https://github.com/Chicago/e-coli-beach-predictions/issues/10). Shall we discard the SwimStatus variable, then? 
 
-:heavy_check_mark: Next steps
-  * Look at the relationship between "disagreement", Reading.1, Reading.2, and elevated levels
-  * Have the "data mining" team continue to look at potential variables.
-  * Continuing to work on PR #35 and eliminate large CSV files that have already been committed to the request. Need to review pull request.
+DrekBeach data has been integrated. However, I’m going to normalize the names of beaches [#22](https://github.com/Chicago/e-coli-beach-predictions/issues/22) and this will affect the code created for [#23](https://github.com/Chicago/e-coli-beach-predictions/issues/23). @mesweeney4 will send a pull request which will close both issues before next Tuesday. Also, there are 61 instances where the DrekBeach geo.mean is off by more than one compared to the corresponding beach_readings geo.mean…
+
+The significant outlier has been removed — will be included in @mesweeney4 pull request, which will close [#24](https://github.com/Chicago/e-coli-beach-predictions/issues/23). 
+
+The NU students will begin working on issue [#1](https://github.com/Chicago/e-coli-beach-predictions/issues/1) (potential variables).
+
+:+1: Major accomplishment: Partial integration of DrekBeach data
+
+:heavy_check_mark: Next steps:
+  * The NU students will begin working on issue [#1](https://github.com/Chicago/e-coli-beach-predictions/issues/1) (potential variables).
+  * @mesweeney4 will work on [#24](https://github.com/Chicago/e-coli-beach-predictions/issues/24)
+
+## December 15, 2015
+
+We've begun to focus more on the R code as it seems to now handle the data errors more than the original Python script.
+
+It appears that @IrvicRodriguez may have code to normalize the name of beaches (issue [#22](https://github.com/Chicago/e-coli-beach-predictions/22)) was completed in Python. Awaiting the Python pull request--the code will be kept in Python.
+
+After looking at some data quality issues (see [#26](https://github.com/Chicago/e-coli-beach-predictions/issues/26)), we decided to remove data from 2006-07-06, 2006-07-08, and 2006-07-09. Those days had a few issues: the header column was duplicated and it did not contain two readings.
+
+@tomschenkjr is reorganizing the code. "New" code won't be written, but will reorganize the code already contributed to the project. Current progress on this task is placed in the `dev` branch. The objective of the reorganization is:
+  * Functions which clean data--for instance, `split_sheets.R`--will be placed within the lower directories of the repository. 
+  * Steps which clean data should be functions, for instance, `clean(x, ...)`.
+  * The `analysis.R` code will call the data cleaning functions. This will allow the code to be replicated in a single file instead of requiring multiple files.
+
+Although `analysis.R` is an R-file, this project will still accept code from other languages. Will leverage shell commands or R-interpreters to call those files. 
+
+:+1: Major accomplishment: Completed task [#26](https://github.com/Chicago/e-coli-beach-predictions/issues/26)--see above.
+
+:heavy_check_mark: Next steps:
+  * @tomschenkjr will inquire from Park District if (a) historical forecasts of beach advisories is available and (b) inquire if there are swim advisories that aren't due to forecasted elevated _e. coli_ levels.
+  * @mesweeney4 will work on [#23](https://github.com/Chicago/e-coli-beach-predictions/issues/23) and merge DrekBeach data into the data set (will only be 2015 values)
+  * Need to normalize the name of the beaches [#22](https://github.com/Chicago/e-coli-beach-predictions/issues/22)
+  * @tomschenkjr is reorganizing code (per above) [#27](https://github.com/Chicago/e-coli-beach-predictions/issues/27)
+
+_Next meeting will be held January 5, 2016._
+
+## December 8, 2015
+
+Discovered that there is a high level of disagreement between reading 1 and reading 2. For instance, an initial reading may be zero ppm, but the second reading may be elevated levels (e.g., over 300 ppm). This [raises a question on how Parks district deals with large differences between the readings](https://github.com/Chicago/e-coli-beach-predictions/issues/20).
+
+Data is _both_ right- and left-sensored. Many readings are left sensored near zero ppm. Meanwhile, the data is also moderately right-sensored at ~2419 ppm. Any analytical model will need to accomplish both.
+
+The Python script is going to be deprecated as it has some issues. The raw data is rather messy, which the Python script is not handling. Will be moving to the ```stack_sheets.R``` script
+
+The data has several more points of inconsistency:
+
+  * Sometimes both readings are blank, but the lab tests show the geometric mean.
+  * Occasionally, neither beach reading is provided, but a geometric mean is also provided.
+  * The maximum values are somewhat inconsistent, ranging between 2419.6 to slightly above 2420.
+  * There is a value that is around 6,000 ppm.
+
+:+1: Major accomplishment: A better understanding of how the data is censored. Namely, there is a substantial left-senor.
+
+:heavy_check_mark: Next steps:
+
+  * [Ask questions on how Parks deals with large differences between Reading 1 and Reading 2](https://github.com/Chicago/e-coli-beach-predictions/issues/21).
+  * [Ask Parks on how a geometric mean can be provided when no readings are displayed](https://github.com/Chicago/e-coli-beach-predictions/issues/21).
+  * [Normalize the name of beaches](https://github.com/Chicago/e-coli-beach-predictions/issues/22).
+  * [Remove significant outlier](https://github.com/Chicago/e-coli-beach-predictions/issues/24).
+
+## December 1, 2015
+
+Discovered that data files differ by year:
+
+* 2002, 2003, and 2004 data files _only_ contain the measurements from a single reading.
+* The 2005 file contain additional fields:
+  * A "Laboratory ID"
+  * A "Units" field
+  * A sample collection time
+* Beginning in 2006 and onward, additional fields were added:
+  * Two readings were added
+  * An "Escherichia coli" field was added, which is the geometric mean of the two readings fields
+
+Data quality issues: The _E. coli_ measures are maxed-out at 2420 and is often denoted as ">2420" that causes errors on data input.
+
+:+1: Major accomplishment: Determined that data from 2008 and onward should be included in the model--removing earlier data.
+
+:heavy_check_mark: Next steps:
+* [Create a script which cleans-up non-numeric data](../../issues/17)
+* [Create a binary variable for lab results above threshold](../../issues/18)
+
+## November 17, 2015
+
+Introduced new participants to the repo and data set.
+
+Cleaned-up issues in the Issue Tracker.
+
+:+1: Major accomplishment: created a Python and shell script that converts the multiple [Excel workbooks](../tree/master/data/ChicagoParkDistrict/raw/Standard 18 hr Testing/) (and the multiple sheets within them) to CSVs.
+
+
+
+
+
+
+
+
+
+
+
