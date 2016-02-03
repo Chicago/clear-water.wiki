@@ -1,5 +1,19 @@
 This document contains brief notes on the progress of this project. Helps communicate completed tasks, dependencies, and new items that were discussed during ChiHackNight meetings.
 
+## February 2, 2016
+
+  * @mncneill - working on a naive model using _high_ reading and _low_ reading as a predictor for tomorrow.
+  * @kbrose is going to work on a multilevel model/HLM:
+    * Level 1: Day-to-day readings
+    * Level 2: Beaches
+  * @nicklucius - working on Principal Component Analysis (PCA)
+  * *Note*: Pratt beach is no longer present and now named Toby Prince. 
+  
+:+1: Major accomplishments:
+  * Discovered the basic 5-day moving average (MA) model over-identifies positive 
+  * A naive model using the geometric mean from the last reading (logistic regression) is significant predictor, but weak (1.8e-4) coefficient.
+  * It appears the log of the readings helps normalize the data (new threshold is approximately 5.5)
+
 ## January 26, 2016
 
   * Need to eliminate rows that does not have weather sensor data
