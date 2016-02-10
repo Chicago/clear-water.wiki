@@ -16,6 +16,12 @@ This document contains brief notes on the progress of this project. Helps commun
 
 :shipit: Finished during the meeting:
   * @kbrose - merged pull request so Python code has weather, beach, and holiday information
+  * @tomschenkjr - completed some analysis on the number of days between readings at beaches.
+
+Days  |   1  |  2 |  3  | 4  |  8  |
+------|------|----|-----|----|-----|
+Count | 1203 | 24 | 232 | 38 |  1  |
+
 
 :heavy_check_mark: Work in progress:
   * @mcsweeney - working on normalizing the name of beaches (issue #22)
@@ -25,8 +31,6 @@ This document contains brief notes on the progress of this project. Helps commun
     * Later options: May want to return everything between beach-day and number_of_observations before, with an option to average/smooth them.
       * @beckeroobonsai - Working on this in Python
       * @nicklucius - Working on this in R
-  * @kbrose - 
-
 
 ## February 2, 2016
 
