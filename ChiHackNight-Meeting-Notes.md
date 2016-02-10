@@ -1,5 +1,33 @@
 This document contains brief notes on the progress of this project. Helps communicate completed tasks, dependencies, and new items that were discussed during ChiHackNight meetings.
 
+## February 9, 2016
+
+:+1: Some findings from the weekend work:
+  * The repo contains the weather data from forecast.io in the `data/ExternalData/forecastio_daily_weather.csv` file.
+  * Holidays are also included in `data/ExternalData/Holidays.csv` file
+  * The naive model has little predictive value (thanks @melissamcneill @kbrose @jonschoning)
+  * It appears that some beaches are sampled, systematically, earlier than others. [This graph](https://github.com/Chicago/e-coli-beach-predictions/issues/39#issuecomment-180159953) shows the times of the sample by beach over the course of summer 2015. Despite the variation in some of the lines, the order (the order of colors) tends to be the same. But appears to have two components: an approach from the south (the flatter lines) and an approach from the north (the lines that move in parallel). See issue #39
+  ![Sample times by beach](https://cloud.githubusercontent.com/assets/4053170/12836136/b29aa67e-cb7b-11e5-98aa-b15e03749a69.png)
+  * This graph shows the relationship between _E. coli_ levels (log) and reading times (thanks @kbrose)
+  ![Reading time vs. log(e coli)](https://cloud.githubusercontent.com/assets/4053170/12838307/234becbe-cb92-11e5-8186-e213b04a9a96.png)
+  * Added the ability to read data with Python 3 with `read_data3.py` file (thanks @beckeroobonsai)
+  * Below is the output of comparing several analytical models: black-solid = naive model (prevoius geomean); black-dashed = naive model (previous high reading); blue = previous geomean + icon (summary of day weather); red = previous geomean + day of week + month; green = previous geomean + icon + day of week + month + client.id (beach)
+  ![Precision-Recall of simple GLM models](https://cloud.githubusercontent.com/assets/1639121/12937250/5ac4ae8c-cf6c-11e5-96c5-35aa57bfb951.png)
+
+:shipit: Finished during the meeting:
+  * @kbrose - merged pull request so Python code has weather, beach, and holiday information
+
+:heavy_check_mark: Work in progress:
+  * @mcsweeney - working on normalizing the name of beaches (issue #22)
+  * Working on "shifting" data, so a row also contains historical observations (issue 47)
+    * Function inputs: function(number_of_observations, original_data_frame, names_of_columns_to_shift)
+    * Function outputs: All of the original data; additional columns that are shifted for number_of_observations since a given beach-day.
+    * Later options: May want to return everything between beach-day and number_of_observations before, with an option to average/smooth them.
+      * @beckeroobonsai - Working on this in Python
+      * @nicklucius - Working on this in R
+  * @kbrose - 
+
+
 ## February 2, 2016
 
   * @mncneill - working on a naive model using _high_ reading and _low_ reading as a predictor for tomorrow.
