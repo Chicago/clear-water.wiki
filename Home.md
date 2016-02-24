@@ -32,6 +32,52 @@ Variable name                       | Description
 `Drek_Reading`                      | Actual reading values as scraped from Chicago Park District website via DrekBeach
 `Drek_Prediction`                   | Predicted values as scraped from Chicago Park District website via DrekBeach
 `Drek_Worst_Swim_Status`            | "Worst" swim status collected throughout the course of a day
+`Water.Station`                     | Water temperature in Celsius degrees
+`Water.Temp.Min`                    | Water temperature in Celsius degrees
+`Water.Temp.Max`                    | Water temperature in Celsius degrees
+`Water.Temp.Mean`                   | Water temperature in Celsius degrees
+`Turbidity.Min`                     | Water turbidity in Nephelometric Turbidity Units (NTU)
+`Trubidity.Max`                     | Water turbidity in Nephelometric Turbidity Units (NTU)
+`Turbidity.Mean`                    | Water turbidity in Nephelometric Turbidity Units (NTU)
+`Transducer.Depth.Min`              | Transducer depth in meters
+`Transducer.Depth.Max`              | Transducer depth in meters
+`Transducer.Depth.Mean`             | Transducer depth in meters
+`Wave.Height.Min`                   | Wave height in meters
+`Wave.Height.Max`                   | Wave height in meters
+`Wave.Height.Mean`                  | Wave height in meters
+`Wave.Period.Min`                   | Wave period in seconds
+`Wave.Period.Max`                   | Wave period in seconds
+`Wave.Period.Mean`                  | Wave period in seconds
+`Weather.Station`                   | Name of  beach that the sensor is near
+`Air.Temp.Min`                      | Air Temperature in Celsius degrees
+`Air.Temp.Max`                      | Air Temperature in Celsius degrees
+`Air.Temp.Mean`                     | Air Temperature in Celsius degrees
+`Wet.Bulb.Temp.Min`                 | Wet bulb temperature in Celsius degrees
+`Wet.Bulb.Temp.Max`                 | Wet bulb temperature in Celsius degrees
+`Wet.Bulb.Temp.Mean`                | Wet bulb temperature in Celsius degrees
+`Humidity.Min`                      | Percent relative humidity
+`Humidity.Max`                      | Percent relative humidity
+`Humidity.Mean`                     | Percent relative humidity
+`Rain.Intensity.Min`                | Rain intensity in mm per hour
+`Rain.Intensity.Max`                | Rain intensity in mm per hour
+`Rain.Intensity.Mean`               | Rain intensity in mm per hour
+`Interval.Rain.Min`                 | Rain since the last hourly measurement, in mm
+`Interval.Rain.Max`                 | Rain since the last hourly measurement, in mm
+`Interval.Rain.Mean`                | Rain since the last hourly measurement, in mm                  
+`Total.Rain.Min`                    | Total rain since midnight in mm
+`Total.Rain.Max`                    | Total rain since midnight in mm
+`Total.Rain.Mean`                   | Total rain since midnight in mm
+`Wind.Direction.Min`                | Wind direction in degrees
+`Wind.Direction.Max`                | Wind direction in degrees
+`Wind.Direction.Mean`               | Wind direction in degrees
+`Wind.Speed.Min`                    | Wind direction in degrees
+`Wind.Speed.Max`                    | Wind speed in meters per second 
+`Wind.Speed.Mean`                   | Wind speed in meters per second
+`Barometric.Pressure.Min`           | Barometric pressure in hPa
+`Barometric.Pressure.Max`           | Barometric pressure in hPa
+`Barometric.Pressure.Mean`          | Barometric pressure in hPa
+`Solar.Radiation.Min`               | Solar radiation in watts per square meter
+`Solar.Radiation.Max`               | Solar radiation in watts per square meter
 `e_coli_geomean_actual_calculated`  | Geometric mean of `Reading.1` and `Reading.2`
 `elevated_levels_actual_calculated` | Binary variable indicating whether `e_coli_geomean_actual_calculated` is >= 235
 `summary`                           | A human-readable text summary of this data point.
