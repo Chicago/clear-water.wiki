@@ -1,5 +1,22 @@
 This document contains brief notes on the progress of this project. Helps communicate completed tasks, dependencies, and new items that were discussed during ChiHackNight meetings.
 
+## February 23, 2016
+
+:+1: Notable progress:
+
+Since the last meeting, several very good models have been created. @beckeroobonsai used a GBM that showed [tremendous promise](https://github.com/Chicago/e-coli-beach-predictions/issues/62#issuecomment-188006270):
+
+![](https://cloud.githubusercontent.com/assets/1639121/13273104/a14e7e96-da66-11e5-8a1c-d98a0a664840.png)
+![](https://cloud.githubusercontent.com/assets/1639121/13273117/bc4d628e-da66-11e5-87ab-de3d265f20db.png)
+
+A discussion started around the correct number and names of beaches. After the discussion, the team decided to do two things:
+  * Reconcile the beaches that should be included in the final name of beaches.
+  * Shorten the name of beaches to a shorter syntax to make it easier to program.
+
+:exclamation: **Important** Right now, there is a difference between the Python and R code when it ["shifts" data](https://github.com/Chicago/e-coli-beach-predictions/issues/47). The Python code shifts back to the previous *day* while the R code shifts to the previous *observation*. For instance, a Monday typically does not have a prior day reading (e.g., Sunday). For Python, these would read as "NA" or "NULL". However, in the R code, it will revert back to the previous reading (e.g., Friday) and will not be null.
+
+Right now, we will maintain the difference to see if one leads to a better result instead of standardizing on a specific approach. @kbrose will [modify the Python function](https://github.com/Chicago/e-coli-beach-predictions/issues/60) to provide an option to do either.
+
 ## February 9, 2016
 
 :+1: Some findings from the weekend work:
@@ -181,7 +198,6 @@ Introduced new participants to the repo and data set.
 Cleaned-up issues in the Issue Tracker.
 
 :+1: Major accomplishment: created a Python and shell script that converts the multiple [Excel workbooks](../tree/master/data/ChicagoParkDistrict/raw/Standard 18 hr Testing/) (and the multiple sheets within them) to CSVs.
-
 
 
 
