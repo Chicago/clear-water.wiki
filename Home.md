@@ -5,8 +5,8 @@ A [kanban](https://www.atlassian.com/agile/kanban/) board is located at [Waffle.
 - [x] Create a variable indicating lab results above the acceptable threshold.
 - [x] Clean-up advisories from [DrekBeach](../data/DrekBeach) and remove advisories not caused by high predicted values of _E. coli_.
 - [x] Merge (cleaned) advisories from above with lab results to determine if the advisory was correct.
-- [ ] Determine the baseline performance of the current model.
-- [ ] Add other data (e.g., weather and other predictors)
+- [x] Determine the baseline performance of the current model.
+- [x] Add other data (e.g., weather and other predictors)
 - [ ] Create alternative models
 - [ ] Use test-train framework to compare performance of the new model.
 
