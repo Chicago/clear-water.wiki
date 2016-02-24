@@ -12,6 +12,8 @@ A [kanban](https://www.atlassian.com/agile/kanban/) board is located at [Waffle.
 
 ## Variables
 
+*As defined in the R code*
+
 Variable name                       | Description
 ----------------------------------- | -----------
 `Client.ID`                         | Beach name
@@ -57,8 +59,10 @@ Variable name                       | Description
 `pressure`                          | A numerical value representing the sea-level air pressure in millibars.
 `precipIntensityMaxTime`            | numerical values representing the maximumum expected intensity of precipitation (and the UNIX time at which it occurs) on the given day in inches of liquid water per hour.
 `precipType`                        | A string representing the type of precipitation occurring at the given time. If defined, this property will have one of the following values: `rain`, `snow`, `sleet` (which applies to each of freezing rain, ice pellets, and “wintery mix”), or hail. (If precipIntensity is zero, then this property will not be defined.)
-
-
+`CRCW.Lock.Open`                    | A binary variable where `1` indicates the lock was open that day and `0` indicates it was closed.
+`Wilmette.Lock.Open`                | A binary variable where `1` indicates the lock was open that day and `0` indicates it was closed.
+`CRCW.Lock.Volume`                  | Volume of water released overall from the lock during the open period, which may cover several days (Million gallons)
+`Wilmette.Lock.Volume`              | Volume of water released overall from the lock during the open period, which may cover several days (Million gallons)
 
 ## Replication
 
