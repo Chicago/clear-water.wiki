@@ -1,5 +1,21 @@
 This document contains brief notes on the progress of this project. Helps communicate completed tasks, dependencies, and new items that were discussed during ChiHackNight meetings.
 
+## March 8, 2016
+
+:exclamation: Very important notes:
+
+* The group made some critical decisions on the common test/train/validation framework (per issue 
+* :memo: *Wiki* page for potential features has been created (from issue [#150(https://github.com/Chicago/e-coli-beach-predictions/issues/15). See the [potential features wiki page](https://github.com/Chicago/e-coli-beach-predictions/wiki/Potential-features)
+
+:information_source: Useful information:
+
+* @CPecaut added a relevant economic analysis of closing beaches.
+* @DGalt looked at [levels by beach](https://gist.github.com/DGalt/57fcabce729dbd82858c) (sorted from south-to-north latitude). In particular, looking at days where there are elevated levels, the southern beaches have elevated levels.
+* @nicklucius conducted some PCA analysis (in [#42](https://github.com/Chicago/e-coli-beach-predictions/issues/42)):
+
+![](https://cloud.githubusercontent.com/assets/16853555/13417509/4899c03c-df32-11e5-8d68-66ec91ee2286.jpg)
+![](https://cloud.githubusercontent.com/assets/16853555/13417544/907bf24e-df32-11e5-9e6c-c19e1f23d51c.jpg)
+
 ## February 23, 2016
 
 :+1: Notable progress:
@@ -198,10 +214,6 @@ Introduced new participants to the repo and data set.
 Cleaned-up issues in the Issue Tracker.
 
 :+1: Major accomplishment: created a Python and shell script that converts the multiple [Excel workbooks](../tree/master/data/ChicagoParkDistrict/raw/Standard 18 hr Testing/) (and the multiple sheets within them) to CSVs.
-
-
-
-
 
 
 
