@@ -5,7 +5,7 @@ This document contains brief notes on the progress of this project. Helps commun
 :exclamation: Very important notes:
 
 * The group made some critical decisions on the common test/train/validation framework (per issue 
-* :memo: *Wiki* page for potential features has been created (from issue [#150(https://github.com/Chicago/e-coli-beach-predictions/issues/15). See the [potential features wiki page](https://github.com/Chicago/e-coli-beach-predictions/wiki/Potential-features)
+* :memo: Wiki page for potential features has been created (from issue [#150](https://github.com/Chicago/e-coli-beach-predictions/issues/15). See the [potential features wiki page](https://github.com/Chicago/e-coli-beach-predictions/wiki/Potential-features)
 
 :information_source: Useful information:
 
