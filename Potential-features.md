@@ -7,3 +7,4 @@ Variable name                       | Description | Justification
 `change_in_previous_reading_D1`   | Prior day minus its prior day. | If bird poop is accumulating, a large increase in one reading may anti-correlate with future readings.
 `change_in_previous_reading_D2`  | Prior day minus its day two prior. | Same 
 `change_in_previous_reading_D3`                              | Prior day minus its day three prior. | Same
+'days_since_last_substantial_rain' | Number of days since the last time the beach was cleaned. | Again on the topic of accumulating bird poop. 
