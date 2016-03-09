@@ -1,4 +1,3 @@
-Start
 
 Variable name                       | Description | Justification
 ------------------| ----------------------| --------------------
