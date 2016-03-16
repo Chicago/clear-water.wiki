@@ -4,7 +4,13 @@ This document contains brief notes on the progress of this project. Helps commun
 
 :exclamation: Very important notes:
 
-* The group made some critical decisions on the common test/train/validation framework (per issue 
+* The group made some [critical decisions](https://github.com/Chicago/e-coli-beach-predictions/issues/15#issuecomment-194077668) on the common test/train/validation framework (per issue [#15](https://github.com/Chicago/e-coli-beach-predictions/issues/15)). Namely:
+```
+*Train* period: 2006 - 2014
+*Test* period (e.g., use random seeding / _k_-fold methods): 2006 - 2014
+*Validation*: 2015 (leave out, fit predictions from 2006-2014 to 2015 actual observations)
+```
+
 * :memo: Wiki page for potential features has been created (from issue [#150](https://github.com/Chicago/e-coli-beach-predictions/issues/15). See the [potential features wiki page](https://github.com/Chicago/e-coli-beach-predictions/wiki/Potential-features)
 
 :information_source: Useful information:
