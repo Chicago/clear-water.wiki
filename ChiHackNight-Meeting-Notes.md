@@ -1,5 +1,13 @@
 This document contains brief notes on the progress of this project. Helps communicate completed tasks, dependencies, and new items that were discussed during ChiHackNight meetings.
 
+## April 5, 2016
+
+* :exclamation: We have a model which performs better than the USGS model! ![](https://cloud.githubusercontent.com/assets/4053170/14251829/5d6ba998-fa4a-11e5-8b9a-d15f03660b44.png)
+* :zap: @dgalt looked around and it looks like no one keeps around their forecasts (but how do they know their accuracy!?). We have seen that including daily weather from the day-of (e.g. max temperature from the day-of) does improve model performance. It is likely that a predicted daily weather from, say, 4am the day of will be very representative of the observed weather. Going forward, we should consider two separate models, one that includes daily weather summaries from the day-of and one that does not, and then during the next summer use predicted daily weather summaries and see if performance drops.
+* :+1: Discussion on a different way to do dimensionality reduction, especially regarding the past 24 hours of weather. ***(INSERT LINK ONCE IT HAS BEEN UPLOADED)***
+* :information_source: @chrisprokop discussed the limitations of using "feature importance" from tree-based models to weed out variables. "Feature importance" is simply the number of times that variable was used to split in the tree. If a variable is only used to split once, at the top of every tree in the random forest, then it will have very low "feature importance", but perhaps extremely high practical importance. Similarly, variables which are highly non-linear can have high "feature importance" but perhaps lower practical importance.
+* :soon: Looking ahead to other information sources: There are two very important data sources that are only available in 2015. Namely, the water sensor data and the USGS model predictions. After we have done our due diligence and made models using only data available from 2006-2015, we can investigate how useful those two data sources might be in models going forward.
+
 ## March 8, 2016
 
 :exclamation: Very important notes:
