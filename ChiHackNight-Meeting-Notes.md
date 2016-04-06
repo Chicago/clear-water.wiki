@@ -7,6 +7,7 @@ This document contains brief notes on the progress of this project. Helps commun
 * :+1: Discussion on a different way to do dimensionality reduction, especially regarding the past 24 hours of weather. ***(INSERT LINK ONCE IT HAS BEEN UPLOADED)***
 * :information_source: @chrisprokop discussed the limitations of using "feature importance" from tree-based models to weed out variables. "Feature importance" is simply the number of times that variable was used to split in the tree. If a variable is only used to split once, at the top of every tree in the random forest, then it will have very low "feature importance", but perhaps extremely high practical importance. Similarly, variables which are highly non-linear can have high "feature importance" but perhaps lower practical importance.
 * :soon: Looking ahead to other information sources: There are two very important data sources that are only available in 2015. Namely, the water sensor data and the USGS model predictions. After we have done our due diligence and made models using only data available from 2006-2015, we can investigate how useful those two data sources might be in models going forward.
+* :information_source: @kbrose mentions that using a [partial AUC](https://en.wikipedia.org/wiki/Receiver_operating_characteristic#Other_measures) as a measure of model performance is going to be more informative than taking the AUC over the entire range of FPRs. Reasonable bounds would probably be FPRs in the range `[0, .05]`.
 
 ## March 8, 2016
 
