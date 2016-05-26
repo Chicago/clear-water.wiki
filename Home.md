@@ -1,14 +1,7 @@
-# Project Workflow
+## Summer 2016 Pilot
 
-A [kanban](https://www.atlassian.com/agile/kanban/) board is located at [Waffle.io](https://waffle.io/Chicago/e-coli-beach-predictions). The project contains the following high-level tasks:
-- [x] Combine the [raw data files](../data/ChicagoParkDistrict/raw/Standard%2018%20hr%20Testing) of the lab tests for 2008 and beyond.
-- [x] Create a variable indicating lab results above the acceptable threshold.
-- [x] Clean-up advisories from [DrekBeach](../data/DrekBeach) and remove advisories not caused by high predicted values of _E. coli_.
-- [x] Merge (cleaned) advisories from above with lab results to determine if the advisory was correct.
-- [x] Determine the baseline performance of the current model.
-- [x] Add other data (e.g., weather and other predictors)
-- [ ] Create alternative models
-- [ ] Use test-train framework to compare performance of the new model.
+ * Beach lab data (updated lab readings from each beach) https://data.cityofchicago.org/d/2ivx-z93u
+ * Hourly weather readings at each beach (beginning 2016-05-26): https://s3.amazonaws.com/beach-ecoli-weather-data/hourly_weather_readings.csv
 
 ## Variables
 
