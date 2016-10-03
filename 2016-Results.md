@@ -16,7 +16,7 @@ The measures from the matrices that will be used to determine a desirable model 
 
 ***
 
-[2015 Matrix/ 81.25%]
+[2015 Matrix/ 44.8%]
 
 |               | Predict False | Predict True |
 |---------------|---------------|--------------|
