@@ -1,3 +1,18 @@
+##October 6,2016
+The results from the first run were not predicting at a rate that is acceptable. One of the major things that could be a problem is the choice of variables. The following variables were the ones used in all 3 of the models:
+
+`Client.ID`
+`windVectorX_hour_-5` `windVectorY_hour_-9` `group_prior_mean` `windVectorY_hour_0` `temperature_hour_4` `temperature_hour_-5` `temperature_hour_0`  `windVectorY_hour_4`  `accum_rain`  `categorical_beach_grouping`  `12hrPressureChange`  `windVectorX_hour_0`  `temperature_hour_-19`  `windVectorX_hour_4`  `temperature_hour_-14` `windVectorX_hour_-14`  `previous_reading` `cloudCover_hour_-15`  `humidity_hour_4`  `windVectorX_hour_-9` `windVectorY_hour_-19` `windVectorY_hour_-5`  `Collection_Time`  `windVectorX_hour_-19`  `pressure_hour_0`  `temperature_hour_-9`  `windVectorY_hour_-14` `2_day_prior_Escherichia.coli`  `3_day_prior_Escherichia.coli`  `4_day_prior_Escherichia.coli`  `5_day_prior_Escherichia.coli`  `6_day_prior_Escherichia.coli`  `7_day_prior_Escherichia.coli`  `2_day_prior_temperatureMax`  `3_day_prior_temperatureMax`  `4_day_prior_temperatureMax` `2_day_prior_windVectorX`  `2_day_prior_windVectorY` `1_day_prior_pressure`  `2_day_prior_pressure`  `1_day_prior_dewPoint`  `2_day_prior_dewPoint` `trailing_average_daily_Escherichia.coli` `trailing_average_daily_temperatureMax` `trailing_average_daily_pressure`  `trailing_average_daily_dewPoint`  `trailing_average_hourly_temperature` `trailing_average_hourly_windVectorX` `trailing_average_hourly_windVectorY`
+
+In an attempt to cut down on the amount of variables, and a little less over fitting the basics were looked at [here.](https://public.tableau.com/profile/callin.osborn#!/vizhome/E_coli_1/Story3) The following were the basic assessments taken from the graphs are:
+
+* The longer the swimming season goes on the higher the _E.coli_ becomes until about Aug. 10th then decreases dramatically afterwards.
+* 2006 & 2007 seasons seem abnormally high, especially 2007.
+* Monday doesn't have as many high_E.coli_ days as the rest of the weekdays.
+* The facing of the beach seems to make a difference. North facing beaches seem higher than other beaches that face towards the east.
+
+***
+
 ##October 3, 2016
 Running through the last models, it was noticed that the `cloudCover` was not auto populating from DarkSky.net, which resulted in unnecessary rows containing `NULL` in them being taken from the analysis. When that was corrected the following are the new baseline matrices. The cut-off points to obtain the baseline confusion matrices for 2016 were RF=100 and GBM = 1000.
 
