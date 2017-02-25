@@ -16,7 +16,7 @@ Variable name                       | Description
 `Laboratory.ID`                     | Unique identifier for the laboratory testing
 `Reading.1`                         | First laboratory testing results
 `Reading.2`                         | Second laboratory testing results
-`Escherichia.coli`                  | Calculated geometric mean of Reading.1 and Reading.2, provided by the lab(do not use)
+`Escherichia.coli`                  | Calculated geometric mean of Reading.1 and Reading.2, provided by the lab
 `Units`                             | Units for `Reading.1`, `Reading.2`, and `Escherichia.coli`. Always "MPN/100 ML"
 `Sample.Collection.Time`            | 
 `Weekday`                           | Day of week for laboratory reading and corresponding prediction
