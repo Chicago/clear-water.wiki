@@ -1,4 +1,50 @@
-##October 6,2016
+### May 30, 2017
+
+Via @nicklucius and @callinosborn, here are results of the reformulate model (see [this thread](https://github.com/Chicago/clear-water/issues/109#issuecomment-266134048) for more info.) from 2016 as the baseline:
+
+#### Environmental Model
+The so-called "day ahead" model developed by ChiHackNight. Using _E. Coli_ data to predict levels the morning of culture-based testing.
+
+ * Predicts: 14 beaches
+
+| Precision: 52.8% |  Predicted False  |  Predicted True |
+|:-----------------|:-----------------:|:---------------:|
+| Actual False     | 1106 (98.5%) - TN | 17 (1.5%) - FP  |
+| Actual True      | 118 (89.4%) - FN  | 14 (10.6%) - TP |
+
+
+#### USGS Model (2016)
+
+ * Predicts: 14 beaches
+
+| Precision: 52.8% |  Predicted False  |  Predicted True |
+|:-----------------|:-----------------:|:---------------:|
+| Actual False     | 1538 (98.2%) - TN | 28 (1.8%) - FP  |
+| Actual True      | 203 (89.0%) - FN  | 25 (11.0%) - TP |
+
+#### DNA Model 1
+Uses DNA testing to predict _E. Coli_ levels at beaches without DNA testing available. Cross validation is done by comparing projected levels with culture-based results collected that day. This model maintains the same level of false positives.
+
+ * Predicts 14 beaches
+ * Cross-validation with 10 folds on 2015-2016
+
+| Precision: 65.4% |  Predicted False  |  Predicted True |
+|:-----------------|:-----------------:|:---------------:|
+| Actual False     | 1538 (98.2%) - TN | 28 (1.8%) - FP  |
+| Actual True      | 175 (76.8%) - FN  | 53 (23.2%) - TP |
+
+#### DNA Model 2
+This model allows more false positives to provides greater true positives.
+
+ * Predicts 14 beaches
+ * Cross-validation with 10 folds on 2015-2016
+
+| Precision: 65.4% |  Predicted False  |  Predicted True |
+|:-----------------|:-----------------:|:---------------:|
+| Actual False     | 1490 (95.1%) - TN | 76 (4.9%) - FP  |
+| Actual True      | 145 (63.4%) - FN  | 83 (36.4%) - TP |
+
+### October 6,2016
 The results from the first run were not predicting at a rate that is acceptable. One of the major things that could be a problem is the choice of variables. The following variables were the ones used in all 3 of the models:
 
 `Client.ID`
@@ -13,10 +59,10 @@ In an attempt to cut down on the amount of variables, and a little less over fit
 
 ***
 
-##October 3, 2016
+### October 3, 2016
 Running through the last models, it was noticed that the `cloudCover` was not auto populating from DarkSky.net, which resulted in unnecessary rows containing `NULL` in them being taken from the analysis. When that was corrected the following are the new baseline matrices. The cut-off points to obtain the baseline confusion matrices for 2016 were RF=100 and GBM = 1000.
 
-###2016 Preliminary Confusion Matrices:
+### 2016 Preliminary Confusion Matrices:
 
 * Consensus Matrix = All 3 predicting TRUE
 * Democratic Matrix = Any 2 of 3 models predicting TRUE
