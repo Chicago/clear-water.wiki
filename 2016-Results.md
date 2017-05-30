@@ -1,4 +1,4 @@
-### May 30, 2017
+## May 30, 2017
 
 Via @nicklucius and @callinosborn, here are results of the reformulate model (see [this thread](https://github.com/Chicago/clear-water/issues/109#issuecomment-266134048) for more info.) from 2016 as the baseline:
 
@@ -44,7 +44,7 @@ This model allows more false positives to provides greater true positives.
 | Actual False     | 1490 (95.1%) - TN | 76 (4.9%) - FP  |
 | Actual True      | 145 (63.4%) - FN  | 83 (36.4%) - TP |
 
-### October 6,2016
+## October 6,2016
 The results from the first run were not predicting at a rate that is acceptable. One of the major things that could be a problem is the choice of variables. The following variables were the ones used in all 3 of the models:
 
 `Client.ID`
@@ -57,9 +57,7 @@ In an attempt to cut down on the amount of variables, and a little less over fit
 * Monday doesn't have as many high_E.coli_ days as the rest of the weekdays.
 * The facing of the beach seems to make a difference. North facing beaches seem higher than other beaches that face towards the east.
 
-***
-
-### October 3, 2016
+## October 3, 2016
 Running through the last models, it was noticed that the `cloudCover` was not auto populating from DarkSky.net, which resulted in unnecessary rows containing `NULL` in them being taken from the analysis. When that was corrected the following are the new baseline matrices. The cut-off points to obtain the baseline confusion matrices for 2016 were RF=100 and GBM = 1000.
 
 ### 2016 Preliminary Confusion Matrices:
@@ -110,7 +108,7 @@ Running through the last models, it was noticed that the `cloudCover` was not au
 | Actual True   | 74            | 62 / 44.9%   |
 
 ***
-###Combination Matrices:
+### Combination Matrices:
 
 The GBM model in the preliminary matrices seems to be performing at a higher rate than the other 2 models.  This could be confirmed further by looking at the combination of all 3 matrices:
 
@@ -142,13 +140,7 @@ The GBM model in the preliminary matrices seems to be performing at a higher rat
 | Actual  False | 927           | 211 / 18.5%  |
 | Actual True   | 86            | 50 / 36.8%   |
 
-
-
-***
-
-
-
-##September 27, 2016
+## September 27, 2016
 There are now 3 models for predicting [Random Forest (RF), Gradient Boosting (GBM), and Supporting Vector (SVC)]. Using those 3 models we have come up with the confusion matrices using the 2016 data to predict what the 2016 season would have looked like if we were using the models. The cut-off points to obtain the preliminary confusion matrices for 2016 were RF=4.8 and GBM = 7.01. 
 
 The measures from the matrices that will be used to determine a desirable model will be: false-positive rate (FPR), and the true-positive rate(TPR) and precision. An example matrix with the measures is shown below:
@@ -176,7 +168,7 @@ The measures from the matrices that will be used to determine a desirable model 
 In the end, the 2015 matrix is the standard that will hopefully be improved upon in the future.
 
 ***
-###2016 Preliminary Confusion Matrices:
+### 2016 Preliminary Confusion Matrices:
 
 * Consensus Matrix = All 3 predicting TRUE
 * Democratic Matrix = Any 2 of 3 models predicting TRUE
@@ -224,7 +216,7 @@ In the end, the 2015 matrix is the standard that will hopefully be improved upon
 | Actual True   | 26            | 13 / 33.3%   |
 
 ***
-###Combination Matrices:
+### Combination Matrices:
 
 The GBM model in the preliminary matrices seems to be performing at a higher rate than the other 2 models.  This could be confirmed further by looking at the combination of all 3 matrices:
 
@@ -263,4 +255,3 @@ The weighted democratic model overall performs better than the preliminary democ
 In general, the precision is lacking in all of the matrices that have been researched. Increasing precision is the goal for the future models.
 ***
 
-***
