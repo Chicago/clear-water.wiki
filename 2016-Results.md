@@ -1,3 +1,16 @@
+## June 13, 2017
+
+#### USGS Model Analysis
+
+In looking back at the USGS model's 2016 performance, we've noticed that the model performed better at some of the beaches with the highest E. coli rates:
+
+Beaches | True Positive Rate
+---|---
+63rd, Calumet, Montrose, Rainbow, Rogers, South Shore | 18.5%
+12th, 31st, 57th, Albion, Foster, Howard, Jarvis, Juneway, Leone, North Avenue, Oak Street, Ohio, Osterman, 39th | 1.8% 
+
+Compare those rates with the USGS's overall 2016 True Positive Rate of 11%.
+
 ## May 30, 2017
 
 Via @nicklucius and @callinosborn, here are results of the reformulate model (see [this thread](https://github.com/Chicago/clear-water/issues/109#issuecomment-266134048) for more info.) from 2016 as the baseline:
